@@ -22,3 +22,4 @@ PyTrakt is primarily written and maintained by [Jon Nappi](https://github.com/mo
 - [Peter Kovary](https://github.com/Faboor)
 - [David Bishop](https://github.com/teancom)
 - [Elan Ruusamäe](https://github.com/glensc)
+- [John Peters](https://github.com/jrpetersjr)
