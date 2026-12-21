@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import pytest
+from unittest.mock import patch
 
 from trakt.movies import Movie
 from trakt.people import Person
@@ -198,3 +199,26 @@ def test_process_items_ignores_unknown_fields():
     assert len(entries) == 1
     assert entries[0].id == 101
     assert entries[0].data['title'] == 'TRON'
+
+
+def test_user_list_get_items_fills_from_returned_data():
+    with patch.object(Movie, '_get') as movie_get, \
+         patch.object(TVShow, '_get') as show_get, \
+         patch.object(TVSeason, '_get') as season_get, \
+         patch.object(TVEpisode, '_get') as episode_get, \
+         patch.object(Person, '_get') as person_get:
+        l = UserList.get('Star Wars in machete order', 'sean')
+
+        movie_get.assert_not_called()
+        show_get.assert_not_called()
+        season_get.assert_not_called()
+        episode_get.assert_not_called()
+        person_get.assert_not_called()
+
+        items = list(l)
+        assert len(items) == 5
+        assert isinstance(items[0], Movie) and items[0].trakt == 12
+        assert isinstance(items[1], TVShow) and items[1].trakt == 1393
+        assert isinstance(items[2], TVSeason) and items[2].season == 1
+        assert isinstance(items[3], TVEpisode) and items[3].trakt == 2
+        assert isinstance(items[4], Person) and items[4].slug == 'garrett-hedlund'
