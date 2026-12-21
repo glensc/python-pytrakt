@@ -273,25 +273,24 @@ class UserList(DataClassMixin(ListDescription), IdsMixin):
             item_type = item['type']
             item_data = item.pop(item_type)
             if item_type == 'movie':
-                self._items.append(Movie(item_data['title'], item_data['year'],
-                                         item_data['ids']['slug']))
+                self._items.append(Movie(slug=item_data['ids']['slug'],
+                                         **item_data))
             elif item_type == 'show':
-                self._items.append(TVShow(item_data['title'],
-                                          item_data['ids']['slug']))
+                self._items.append(TVShow(**item_data))
             elif item_type == 'season':
                 show_data = item.pop('show')
-                season = TVSeason(show_data['title'], item_data['number'],
-                                  show_data['ids']['slug'])
+                season = TVSeason(show_data['title'], item_data.pop('number'),
+                                  show_data['ids']['slug'], **item_data)
                 self._items.append(season)
             elif item_type == 'episode':
                 show_data = item.pop('show')
-                episode = TVEpisode(show_data['title'], item_data['season'],
-                                    item_data['number'],
-                                    show_id=show_data['ids']['trakt'])
+                episode = TVEpisode(show_data['title'],
+                                    show_id=show_data['ids']['trakt'],
+                                    **item_data)
                 self._items.append(episode)
             elif item_type == 'person':
-                self._items.append(Person(item_data['name'],
-                                          item_data['ids']['slug']))
+                self._items.append(Person(slug=item_data['ids']['slug'],
+                                          **item_data))
 
         yield self._items
 
