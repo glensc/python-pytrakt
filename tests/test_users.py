@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
-import pytest
 from unittest.mock import patch
+
+import pytest
 
 from trakt.movies import Movie
 from trakt.people import Person
